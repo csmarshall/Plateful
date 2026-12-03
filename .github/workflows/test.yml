@@ -33,7 +33,7 @@ jobs:
 
       # The Orca profile tests look for a fixed macOS path (/Applications/Snapmaker Orca.app),
       # so they are always skipped here; -rs lists the skips and their reasons
-      - run: pytest -q -rs
+      - run: pytest -q -rs --cov=app --cov-report=term
 
   frontend:
     runs-on: ubuntu-latest
