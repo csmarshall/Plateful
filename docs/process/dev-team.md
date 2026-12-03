@@ -46,3 +46,14 @@ Repo and fork, base branch (detect from merged PR history, not the default branc
 - For test-only work, the first brief should demand: assert every argument crossing a boundary (query strings, command flags, auth bytes), make fakes honour the request and match real library object behaviour, and cover every guard clause. These were the repeat misses.
 - Cost control: for a small final fix, a fresh builder with an exact list (59k) was far cheaper than resuming a builder whose context had grown past 140k. Give the manager a token budget at the start so it can plan rounds against it.
 - A two-round stop rule needs "round" defined as build plus both verifications; the PM can then authorize one more.
+
+## PM loop (orchestrator, unattended runs)
+
+- A recurring session cron (every 30 minutes) checks the SDM's claims against the remote, confirms nothing reached upstream, reports tokens, and appends to a log. It never asks a question; decisions are parked. Delete it when the queue ends.
+- Set a token budget at launch. This run: 600k output; used 504k for four of five items.
+
+## Gaps to close in the skill
+
+- After a permission denial, tell every later brief not to attempt the same thing. Here the same download was attempted by several agents.
+- State read boundaries in briefs, not only write boundaries.
+- Enforce the round limit and the re-review rule mechanically; both slipped once.

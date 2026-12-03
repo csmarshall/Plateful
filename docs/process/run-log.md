@@ -49,3 +49,4 @@
 Test gaps: upload-only must assert no `print` form field; fake must honour the objects/query string and filter like Klipper (and give extruder2/3 data); state normalization (light, speed percent, fan speeds, finished progress, error message); the inverse print-option polarity; probe() 404 and HTML replies. Lower priority: re-poll after a command, metadata filename and cache, remaining-time clamp, custom port, send_job with no client, empty MAP_TABLE.
 
 Product bugs (fork issues, not for the test PR): 12 filament/heater validation, 13 relative mode (unverified), 14 layer-less print, 16 every Klipper detected as U1, 17 job start on non-U1 (unconfirmed). Bug 16 also affects the tests: the non-U1 fixture is a reply Klipper never sends; the reviewer recommends a realistic fake plus a strict xfail.
+| Queue finished | orchestrator | #1 #2 #4 #5 green on fork, #3 parked; 504k output, 2.27M cache write, 28.6M cache read; nothing upstream |
