@@ -44,3 +44,5 @@ Repo and fork, base branch (detect from merged PR history, not the default branc
 - Run tester AND reviewer on the first build before sending anything back, then send one combined fix list. Sending tester findings back first (items 3 and 4) used up one of the two rounds, and the reviewer's first look then stopped the item. Items 2 and 5, batched or run together, got through.
 - Reviewers who attach a ready patch or exact assertions make the single fix round far more likely to land.
 - For test-only work, the first brief should demand: assert every argument crossing a boundary (query strings, command flags, auth bytes), make fakes honour the request and match real library object behaviour, and cover every guard clause. These were the repeat misses.
+- Cost control: for a small final fix, a fresh builder with an exact list (59k) was far cheaper than resuming a builder whose context had grown past 140k. Give the manager a token budget at the start so it can plan rounds against it.
+- A two-round stop rule needs "round" defined as build plus both verifications; the PM can then authorize one more.

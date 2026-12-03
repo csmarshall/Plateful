@@ -40,3 +40,12 @@
 | #2 hang guard + review | impl-s, rev-s | Approve. 130k cumulative, 27k |
 | #2 ship | SDM | Split A (362 lines, fork PR 20) and B (175 lines, fork PR 21); exercise PR 22 green: 136 passed 7 skipped, app 63%; closed and deleted |
 | #4 third round | impl-s (fresh agent, cheaper than resuming a 140k one) | Authorized by the PM note. 46 tests, halves 312 and 313 lines. 59k, ~1.2 min |
+| #4 re-review | rev-s | Approve, both halves, no findings. 69k, ~2 min |
+| #4 ship | SDM | Split A (312 lines, fork PR 23) and B (313, fork PR 24); exercise PR 25 green: 46/46 frontend, backend 102/7; closed and deleted |
+| #3 parked | SDM | Not restarted (PM budget note). Local WIP commit on test/moonraker, not pushed |
+
+## #3 remaining work (from the last review)
+
+Test gaps: upload-only must assert no `print` form field; fake must honour the objects/query string and filter like Klipper (and give extruder2/3 data); state normalization (light, speed percent, fan speeds, finished progress, error message); the inverse print-option polarity; probe() 404 and HTML replies. Lower priority: re-poll after a command, metadata filename and cache, remaining-time clamp, custom port, send_job with no client, empty MAP_TABLE.
+
+Product bugs (fork issues, not for the test PR): 12 filament/heater validation, 13 relative mode (unverified), 14 layer-less print, 16 every Klipper detected as U1, 17 job start on non-U1 (unconfirmed). Bug 16 also affects the tests: the non-U1 fixture is a reply Klipper never sends; the reviewer recommends a realistic fake plus a strict xfail.
