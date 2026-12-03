@@ -5,6 +5,10 @@ backend/.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 .devdata/
 data/
 *.db
