@@ -1,0 +1,5 @@
+# Only real errors: Pyflakes (F) and unreadable files (E9). Ruff always reports syntax errors. No style or formatting rules.
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]

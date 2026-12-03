@@ -8,7 +8,6 @@ SONAME und genau die Symbole, die andere Bibliotheken von ihm brauchen. Funktion
 Aufruf: python3 stub_libs.py <Orca-Programm> <Bibliotheksordner> <Ausgabeordner> <SONAME,…>
 Ergebnis: Ausgabeordner mit den Stummeln und keep.txt (die echten Bibliotheken, die noch nötig sind).
 """
-import os
 import pathlib
 import re
 import shutil
