@@ -37,3 +37,10 @@ Repo and fork, base branch (detect from merged PR history, not the default branc
 - Tell reviewers and testers to use absolute paths and no compound `cd` commands; a deny rule can refuse a whole compound command and lose the checks in it.
 - `git worktree add -b <branch> <dir> origin/<base>` sets the upstream remote as the tracking branch; unset it at once so a bare push cannot target upstream.
 - Check runner facts (OS image behind `ubuntu-latest`, preinstalled tools, language version quirks) with a reviewer before trusting a locally green workflow.
+- Every fix round gets its own rev-s pass; the manager reading the diff, or green CI, does not replace review (PM note).
+- The builder's own "I broke it and it went red" check is weak: independent mutation passes found large gaps both times. Ask the builder up front to cover direction, order, bounds and each guard clause, not only happy-path breakage.
+- Auto mode refuses runtime downloads (Node tarballs) in reviewer agents. If a claim depends on another runtime version, have the builder record the exact versions run.
+- zsh does not word-split `$VAR` used as a command; write `gh ... -R owner/repo` out in full.
+- Run tester AND reviewer on the first build before sending anything back, then send one combined fix list. Sending tester findings back first (items 3 and 4) used up one of the two rounds, and the reviewer's first look then stopped the item. Items 2 and 5, batched or run together, got through.
+- Reviewers who attach a ready patch or exact assertions make the single fix round far more likely to land.
+- For test-only work, the first brief should demand: assert every argument crossing a boundary (query strings, command flags, auth bytes), make fakes honour the request and match real library object behaviour, and cover every guard clause. These were the repeat misses.
