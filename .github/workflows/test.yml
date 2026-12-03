@@ -28,6 +28,9 @@ jobs:
 
       - run: pip install -r requirements-dev.txt
 
+      # Real errors only (see ruff.toml); ".." covers all Python in the repository
+      - run: ruff check ..
+
       # For the video conversion test
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
 
