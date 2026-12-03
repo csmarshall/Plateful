@@ -32,3 +32,8 @@ Repo and fork, base branch (detect from merged PR history, not the default branc
 
 - Check where upstream actually merges PRs before choosing a base: here the default branch is `main` but changes land in `develop`.
 - Measure the baseline without locally installed tools that CI will not have.
+- Nested sub-agents work: an SDM sub-agent can dispatch impl-s/rev-s, wait with Yield, and resume a finished agent with SendMessage using its id.
+- A CI work item needs its own proof of failure on the real runner: push a throwaway branch with a deliberately failing test, open a draft PR in the fork, confirm red, close it. The tester cannot push, so the manager does this.
+- Tell reviewers and testers to use absolute paths and no compound `cd` commands; a deny rule can refuse a whole compound command and lose the checks in it.
+- `git worktree add -b <branch> <dir> origin/<base>` sets the upstream remote as the tracking branch; unset it at once so a bare push cannot target upstream.
+- Check runner facts (OS image behind `ubuntu-latest`, preinstalled tools, language version quirks) with a reviewer before trusting a locally green workflow.
