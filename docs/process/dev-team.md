@@ -1,0 +1,34 @@
+# Dev team process (draft playbook, future independent development skill)
+
+Goal: point it at a project, give it a work queue, and reviewed PRs come out.
+
+## Roles
+
+| Role | Agent / model | Does | Never does |
+|---|---|---|---|
+| Orchestrator | main session | Talks to the human, approves, sends anything upstream, shows results | Build the facets itself |
+| SDM | general-purpose, Sonnet | Splits the queue, writes briefs, spawns the others, tracks issues and the run log, returns DECISIONS NEEDED | Write product code, talk to the human, open files |
+| SDE | impl-s | Builds one work item test-first in its own worktree | Push, touch other worktrees |
+| Tester | impl-s | Independently proves the tests can fail (break the code, expect red), checks flakiness, runs the full suite | Fix product code; revert every mutation |
+| SrSDE | rev-s | Reviews the diff against the design | Edit |
+
+## Per work item
+
+1. SDM writes a brief: deliverable, worktree path, scope, stop condition.
+2. SDE builds. 3. Tester verifies. 4. SrSDE reviews.
+5. Findings go back to the SDE; after a second failed round, stop and report. Record each failed round with `condense_dispatch.py escalate <agent> <reason>`.
+6. SDM commits, pushes the branch to the fork, confirms CI there, drafts the upstream PR text.
+7. Orchestrator shows the human; the upstream PR is opened only on approval of that item.
+
+## Gates (human)
+
+Design approval; base branch; each upstream PR; anything touching real hardware.
+
+## Inputs a skill will need
+
+Repo and fork, base branch (detect from merged PR history, not the default branch), work queue (issues), test commands, off-limits actions, design doc.
+
+## Lessons
+
+- Check where upstream actually merges PRs before choosing a base: here the default branch is `main` but changes land in `develop`.
+- Measure the baseline without locally installed tools that CI will not have.
