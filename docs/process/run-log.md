@@ -35,3 +35,8 @@
 | #5 test + review (run together) | impl-s, rev-s | Tester pass; reviewer two small wording fixes. 51k and 70k, ~2.2 and ~2.6 min |
 | #5 fix + review | impl-s, rev-s | Approved. 63k cumulative, 28k |
 | #5 ship | SDM | Fork PR 18; exercise PR 19 (with CI workflow and ruff step) green: lint ok, backend 102/7 skipped, frontend 8/8; then closed and branch deleted |
+| PM budget note | orchestrator | 467k of 600k output guard. Ship #2 and #4, no optional rounds, do not restart #3 |
+| #2 fix review | rev-s | Approve; one hang case left. 89k, ~8.5 min |
+| #2 hang guard + review | impl-s, rev-s | Approve. 130k cumulative, 27k |
+| #2 ship | SDM | Split A (362 lines, fork PR 20) and B (175 lines, fork PR 21); exercise PR 22 green: 136 passed 7 skipped, app 63%; closed and deleted |
+| #4 third round | impl-s (fresh agent, cheaper than resuming a 140k one) | Authorized by the PM note. 46 tests, halves 312 and 313 lines. 59k, ~1.2 min |
